@@ -34,9 +34,13 @@ def validate(entry: str) -> str:
     if " me " not in entry:
         raise ValueError("entry must be in the alarm clock's own voice")
     # Concrete alarm-clock detail: the snooze count and the throw time.
+    # The count is spelled out, not a digit, so the grievance reads as
+    # testimony rather than a log line when the judge reads it aloud.
     for detail in ("Nine snoozes", "7:43", "threw me at the wall"):
         if detail not in entry:
             raise ValueError(f"entry must keep the detail {detail!r}")
+    if entry.count("wall art") != 2:
+        raise ValueError("the promotion and its duty must both name wall art")
     # The twist: promoted to wall art, so ringing is no longer its job,
     # and the consequence lands on the owner in the last three words.
     if "wall art doesn't ring" not in entry:
